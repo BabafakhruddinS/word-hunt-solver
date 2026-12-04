@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #211c31;
+  background: #f7f6f2;
+  --purple: #6045b5;
+  --muted: #625b70;
+  --line: #e5e0ea;
+  --lavender: #f1edf9;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled { cursor: wait; opacity: .65; }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+
+.wrap { width: min(100% - 48px, 1000px); margin-inline: auto; }
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-content, .brand, .dictionary { display: flex; align-items: center; }
+.header-content { min-height: 68px; justify-content: space-between; gap: 16px; }
+.brand { gap: 10px; font-size: 17px; font-weight: 750; white-space: nowrap; }
+.logo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  width: 32px;
+  aspect-ratio: 1;
+  padding: 7px;
+  border-radius: 8px;
+  background: var(--purple);
+}
+.logo i { border-radius: 2px; background: #fff; }
+.logo i:last-child { background: #f8d877; }
+.dictionary { gap: 12px; min-width: 0; }
+.dictionary-name {
+  overflow: hidden;
+  max-width: 180px;
+  color: var(--muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 7px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.secondary { color: #4e368e; background: #fff; border-color: #d9d0e8; }
+.secondary:hover:not(:disabled) { background: var(--lavender); }
+.primary { color: #fff; background: var(--purple); }
+.primary:hover:not(:disabled) { background: #4e3799; }
+.text-button {
+  min-height: 33px;
+  padding: 4px 0;
+  border: 0;
+  color: #55429a;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.text-button:hover:not(:disabled) { text-decoration: underline; }
+
+.intro { margin: 34px 0 25px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.08; letter-spacing: -.055em; }
+.intro p { margin-top: 10px; color: var(--muted); line-height: 1.5; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.panel {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 5px #211c3108;
+}
+.panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+.panel h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.025em; }
+.panel-heading p { margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 280px);
+  margin: 20px auto 16px;
+}
+.tile { position: relative; aspect-ratio: 1; }
+.tile input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid #e1daed;
+  border-radius: 10px;
+  background: var(--lavender);
+  color: #30234e;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 750;
+}
+.tile input:hover { border-color: #ab97dc; }
+.tile[data-step] input { border-color: var(--purple); background: var(--purple); color: #fff; }
+.tile[data-step]::after {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  color: #fff;
+  content: attr(data-step);
+  font-size: 10px;
+  font-weight: 650;
+  pointer-events: none;
+}
+.solve { display: flex; width: min(100%, 280px); min-height: 42px; margin: 0 auto; }
+.solve span, .generator button span { font-size: 17px; line-height: 1; }
+.generator {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.minimum-field { display: grid; gap: 4px; }
+.minimum-field label { color: var(--muted); font-size: 13px; font-weight: 650; }
+.minimum-field input {
+  width: 105px;
+  min-height: 39px;
+  padding: 5px 9px;
+  border: 1px solid #d9d0e8;
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+}
+.message { margin-top: 12px; color: #4e368e; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.message.error { color: #9d253b; }
+
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 15px; }
+.stats div { display: grid; gap: 1px; padding: 11px 14px; border-radius: 9px; background: var(--lavender); }
+.stats div + div { background: #fbf2d9; }
+.stats strong { font-size: 27px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.stats span { color: #5a5069; font-size: 13px; }
+.result-list { height: 344px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; }
+table { width: 100%; border-spacing: 0; text-align: left; font-size: 14px; }
+th { position: sticky; z-index: 1; top: 0; padding: 9px 12px; background: #f8f6fa; color: var(--muted); font-size: 12px; }
+td { border-top: 1px solid var(--line); padding: 0 12px; }
+th:first-child, td:first-child { width: 100%; }
+th:not(:first-child), td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover, tbody tr.selected { background: #f6f2fd; }
+.word-button {
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #4e368e;
+  text-align: left;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.empty { padding: 34px 12px; color: var(--muted); text-align: center; font-size: 14px; }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 16px 3px 24px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.rules strong { margin-right: 4px; color: #342843; }
+
+@media (max-width: 720px) {
+  .wrap { width: min(100% - 32px, 500px); }
+  .panels, .rules { grid-template-columns: 1fr; }
+  .intro { margin-top: 26px; }
+  .panel { padding: 18px; }
+  .rules { gap: 6px; }
+  .dictionary { flex-wrap: wrap; justify-content: end; gap: 3px 8px; padding-block: 8px; }
+  .dictionary-name { max-width: 135px; }
+}

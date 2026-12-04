@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Word Hunt Solver &amp; Board Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="words.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Word Hunt
+      </div>
+      <div class="dictionary">
+        <span id="dictionary-name" class="dictionary-name">English word list</span>
+        <button id="load-list" class="button secondary" type="button">Load word list</button>
+        <input id="word-file" type="file" accept=".txt,.csv,text/plain,text/csv" hidden>
+        <button id="restore-list" class="text-button" type="button" hidden>Use English list</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="dictionary-status" class="message" role="status" hidden></p>
+    <div class="intro">
+      <h1>Word Hunt Solver</h1>
+      <p>Find every word on a 4 × 4 board or generate a fresh one to play.</p>
+    </div>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="board-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="board-title">Letter board</h2>
+            <p id="board-help">Edit a tile or paste all 16 letters.</p>
+          </div>
+          <button id="clear-board" class="text-button" type="button">Clear board</button>
+        </div>
+        <div id="board" class="board" role="group" aria-labelledby="board-title" aria-describedby="board-help"></div>
+        <button id="solve-board" class="button primary solve" type="button">Solve board <span aria-hidden="true">→</span></button>
+        <form id="generate-form" class="generator" novalidate>
+          <div class="minimum-field">
+            <label for="minimum-words">Minimum words</label>
+            <input id="minimum-words" type="number" min="1" step="1" value="25" required>
+          </div>
+          <button id="generate-board" class="button secondary" type="submit"><span aria-hidden="true">↻</span> Generate board</button>
+        </form>
+        <p id="board-status" class="message board-message" role="status" hidden></p>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="results-title">Found words</h2>
+            <p>Select a word to trace its path on the board.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div><strong id="word-count">0</strong><span>Unique words</span></div>
+          <div><strong id="point-count">0</strong><span>Total points</span></div>
+        </div>
+        <div id="result-list" class="result-list" tabindex="0" role="region" aria-label="Found words and scores">
+          <table>
+            <thead>
+              <tr><th scope="col">Word</th><th scope="col">Letters</th><th scope="col">Points</th></tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+        <p id="results-empty" class="empty" hidden></p>
+      </section>
+    </div>
+
+    <footer class="rules">
+      <p><strong>How to play</strong> Move horizontally, vertically, or diagonally. Use each tile only once per word.</p>
+      <p><strong>Scoring</strong> 3–4 letters · 1 pt &nbsp; 5 · 2 pts &nbsp; 6 · 3 pts &nbsp; 7 · 5 pts &nbsp; 8+ · 11 pts</p>
+    </footer>
+  </main>
+</body>
+</html>
